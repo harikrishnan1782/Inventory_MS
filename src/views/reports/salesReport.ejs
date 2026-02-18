@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h3 mb-0 text-gray-800">
+        <i class="fas fa-chart-bar text-info me-2"></i>Sales Analytics & Reports
+    </h2>
+    <div class="btn-group shadow-sm">
+        <a href="/reports/export?filter=daily" class="btn btn-outline-secondary">
+            <i class="fas fa-file-csv me-2"></i>Export Today
+        </a>
+        <a href="/reports/export?filter=monthly" class="btn btn-dark">
+            <i class="fas fa-download me-2"></i>Export Monthly (CSV)
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 rounded-3 mb-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold text-secondary">Daily Revenue Summary (Current Month)</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Date</th>
+                                <th>Transactions</th>
+                                <th class="text-end pe-4">Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (monthlySales && monthlySales.length > 0) { %>
+                                <% monthlySales.forEach(row => { %>
+                                    <tr>
+                                        <td class="ps-4 fw-semibold">
+                                            <%= new Date(row.date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) %>
+                                        </td>
+                                        <td>
+                                            <span class="badge rounded-pill bg-light text-dark border px-3">
+                                                <%= row.total_transactions %> sales
+                                            </span>
+                                        </td>
+                                        <td class="text-end pe-4 fw-bold text-primary">
+                                            ₹<%= parseFloat(row.total_revenue).toLocaleString('en-IN', { minimumFractionDigits: 2 }) %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="3" class="text-center py-5 text-muted">
+                                        No sales data available for this month.
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 bg-info text-white shadow-sm rounded-3 mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase small fw-bold">Reporting Logic</h6>
+                        <p class="mb-0">Reports are generated in real-time based on finalized transactions.</p>
+                    </div>
+                    <i class="fas fa-info-circle fs-3 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Quick Filter Information</h6>
+                <ul class="list-unstyled small text-muted mb-0">
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i><strong>Daily:</strong> Sales from 12:00 AM today.</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i><strong>Monthly:</strong> All sales from the 1st of this month.</li>
+                    <li><i class="fas fa-check text-success me-2"></i><strong>CSV:</strong> Compatible with Excel and Google Sheets.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

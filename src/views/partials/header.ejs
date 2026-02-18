@@ -1,0 +1,28 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-4 shadow-sm mb-4">
+    <button class="btn btn-outline-secondary d-md-none me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <span class="navbar-brand mb-0 h1 d-md-none text-primary fw-bold">
+        <i class="fas fa-box-open me-2"></i>Inventory
+    </span>
+
+    <div class="ms-auto d-flex align-items-center">
+        <div class="dropdown">
+            <button class="btn btn-light dropdown-toggle d-flex align-items-center rounded-pill px-3 shadow-sm border" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-2" style="width: 32px; height: 32px;">
+                    <strong><%= user.username.charAt(0).toUpperCase() %></strong>
+                </div>
+                <span class="fw-semibold me-1"><%= user.username %></span> 
+                <span class="badge bg-secondary ms-1"><%= user.role %></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2" aria-labelledby="userDropdown">
+                <li>
+                    <a class="dropdown-item text-danger fw-bold" href="/auth/logout">
+                        <i class="fas fa-sign-out-alt me-2"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

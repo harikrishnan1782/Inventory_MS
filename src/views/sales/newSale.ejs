@@ -1,0 +1,74 @@
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <form action="/sales/new" method="POST" id="sale-form">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-white"><h5 class="mb-0 fw-bold">Select Products</h5></div>
+                        <div class="card-body">
+                            <div id="items-container">
+                                <div class="row g-2 mb-3 item-row align-items-end">
+                                    <div class="col-md-7">
+                                        <label class="form-label small fw-bold">Product</label>
+                                        <select name="item_id" class="form-select item-select" required>
+                                            <option value="" disabled selected>Choose a product...</option>
+                                            <% items.forEach(item => { %>
+                                                <option value="<%= item.id %>" data-price="<%= item.price %>"><%= item.name %> (Stock: <%= item.quantity %>) — ₹<%= item.price %></option>
+                                            <% }) %>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-bold">Qty</label>
+                                        <input type="number" name="quantity" class="form-control qty-input" min="1" value="1" required>
+                                    </div>
+                                    <div class="col-md-2 text-end">
+                                        <button type="button" class="btn btn-outline-danger remove-row" style="display: none;"><i class="fas fa-times"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="add-item-btn" class="btn btn-outline-primary btn-sm mt-2"><i class="fas fa-plus"></i> Add Item</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-white"><h5 class="mb-0 fw-bold">Customer Details</h5></div>
+                        <div class="card-body">
+                            <input type="text" name="customer_name" class="form-control mb-2" placeholder="Customer Name" required>
+                            <input type="tel" name="customer_phone" class="form-control" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm bg-primary text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2"><span>Subtotal:</span><span id="subtotal-display">₹0.00</span></div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4"><span class="h5">Total:</span><span class="h5 fw-bold" id="total-display">₹0.00</span></div>
+                            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill">Complete Sale</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const calc = () => {
+        let sub = 0;
+        document.querySelectorAll('.item-row').forEach(r => {
+            const s = r.querySelector('.item-select');
+            const q = r.querySelector('.qty-input').value;
+            const p = s.options[s.selectedIndex]?.dataset.price || 0;
+            sub += (p * q);
+        });
+        document.getElementById('subtotal-display').innerText = '₹' + sub.toFixed(2);
+        document.getElementById('total-display').innerText = '₹' + sub.toFixed(2);
+    };
+    document.getElementById('add-item-btn').addEventListener('click', () => {
+        const row = document.querySelector('.item-row').cloneNode(true);
+        row.querySelector('.remove-row').style.display = 'block';
+        document.getElementById('items-container').appendChild(row);
+    });
+    document.getElementById('items-container').addEventListener('change', calc);
+    document.getElementById('items-container').addEventListener('input', calc);
+</script>

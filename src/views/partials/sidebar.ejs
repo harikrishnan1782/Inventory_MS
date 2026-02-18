@@ -1,0 +1,59 @@
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark shadow" style="width: 250px; min-height: 100vh;">
+    <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <i class="fas fa-warehouse fa-2x me-2 text-primary"></i>
+        <span class="fs-4 fw-bold">Inventory MS</span>
+    </a>
+    <hr>
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+            <a href="/" class="nav-link text-white hover-overlay">
+                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+            </a>
+        </li>
+        <li>
+            <a href="/items" class="nav-link text-white hover-overlay">
+                <i class="fas fa-boxes me-2"></i> Inventory Items
+            </a>
+        </li>
+        <li>
+            <a href="/sales/new" class="nav-link text-white hover-overlay">
+                <i class="fas fa-cart-plus me-2"></i> New Sale
+            </a>
+        </li>
+        <li>
+            <a href="/sales/list" class="nav-link text-white hover-overlay">
+                <i class="fas fa-history me-2"></i> Sales History
+            </a>
+        </li>
+
+        <% if (user && user.role === 'admin') { %>
+            <hr class="my-3">
+            <div class="small text-uppercase text-muted fw-bold mb-2 ps-3">Administration</div>
+            <li>
+                <a href="/reports" class="nav-link text-white hover-overlay">
+                    <i class="fas fa-chart-bar me-2"></i> Reports & Analytics
+                </a>
+            </li>
+            <li>
+                <a href="/auth/register" class="nav-link text-white hover-overlay">
+                    <i class="fas fa-user-plus me-2"></i> Register Staff
+                </a>
+            </li>
+        <% } %>
+    </ul>
+    <hr>
+    
+    <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="bg-primary rounded-circle me-2 d-flex justify-content-center align-items-center" style="width: 32px; height: 32px;">
+                <%= user.username.charAt(0).toUpperCase() %>
+            </div>
+            <strong><%= user.username %></strong>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+            <li><span class="dropdown-item-text text-muted small">Role: <%= user.role.toUpperCase() %></span></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/auth/logout"><i class="fas fa-sign-out-alt me-2"></i>Sign out</a></li>
+        </ul>
+    </div>
+</div>

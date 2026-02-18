@@ -1,0 +1,36 @@
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold text-primary"><i class="fas fa-user-plus me-2"></i>Register New Staff</h5>
+            </div>
+            <div class="card-body p-4">
+                <form action="/auth/register" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="username" class="form-control" placeholder="e.g. Rajesh Kumar" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="staff@company.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                        <div class="form-text">Temporary password for the new user.</div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Role</label>
+                        <select name="role" class="form-select">
+                            <option value="staff">Staff (Sales Only)</option>
+                            <option value="admin">Admin (Full Access)</option>
+                        </select>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary shadow-sm">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
